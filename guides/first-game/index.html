@@ -8,8 +8,8 @@
 try{localStorage.removeItem("sfbaytix-team")}catch(e){}
 S.nextUp=function(){var n=Date.now()/1000,a=S.next;for(var i=0;i<a.length;i++)if(a[i][0]>=n)return a[i][1];return"base"};
 S.apply=function(){D.setAttribute("data-team",S.page||S.nextUp())};
-var m;try{m=localStorage.getItem("sfbaytix-theme")}catch(e){m=null}
-D.setAttribute("data-theme",m==="dark"?"dark":"light");S.apply();})();
+try{localStorage.removeItem("sfbaytix-theme")}catch(e){}
+D.setAttribute("data-theme","light");S.apply();})();
 </script>
   <title>First Sharks game at SAP Center: a fan checklist</title>
   <meta name="description" content="Doors, bag policy, tickets, parking, transit, and how to watch for a first visit to a San Jose Sharks home game.">
@@ -33,16 +33,7 @@ D.setAttribute("data-theme",m==="dark"?"dark":"light");S.apply();})();
         <span class="brand-name">SF Bay <span class="brand-accent">Tix</span></span>
         <span class="brand-sub">Unofficial tickets, parking, and game-night guides for the Bay Area</span>
       </a>
-      <nav class="site" aria-label="Site"><a href="../../">Home</a><a href="../../#schedule">Schedule</a><a href="../../venues/">Venues</a></nav>
-<div class="header-tools"><button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to dark color theme">
-  <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-    <circle cx="12" cy="12" r="4"></circle>
-    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
-  </svg>
-  <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M21 14.3A8.5 8.5 0 1 1 9.7 3 7 7 0 0 0 21 14.3z"></path>
-  </svg>
-</button></div>
+      <nav class="site" aria-label="Site"><a href="../../">Schedule</a><a href="../../teams/">Teams</a><a href="../../venues/">Venues</a></nav>
     </div>
   </header>
   <main id="main">
@@ -57,7 +48,7 @@ D.setAttribute("data-theme",m==="dark"?"dark":"light");S.apply();})();
       </div>
       <div class="section">
         <h2>Tickets</h2>
-        <p>Single-game tickets are sold through the team’s ticket office and Ticketmaster. Secondary-market “get-in” prices (cheapest available pair, including fees, on public trackers) are listed on each game page, with a timestamp and a link to the tracker. Those are not official face values.</p>
+        <p>Single-game tickets are sold through the team’s ticket office and Ticketmaster. Resale prices change by the minute, so check the current price on the official ticket page before you buy.</p>
         <p><a href="https://www.nhl.com/sharks/tickets/">Sharks tickets hub</a></p>
       </div>
       <div class="section">
@@ -83,7 +74,7 @@ D.setAttribute("data-theme",m==="dark"?"dark":"light");S.apply();})();
   </main>
   <footer class="site">
     <div class="wrap">
-      <p><strong>SF Bay Tix</strong> is a free, unofficial fan guide at <a href="https://byse-lab.github.io/sfbaytix">byse-lab.github.io/sfbaytix</a>.</p>
+      <p><strong>SF Bay Tix</strong> is a free, unofficial fan guide.</p>
       <p>
         <a href="../../guides/parking/">Parking guide</a> ·
         <a href="../../guides/first-game/">First-game guide</a> ·

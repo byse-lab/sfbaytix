@@ -6,8 +6,8 @@
 try{localStorage.removeItem("sfbaytix-team")}catch(e){}
 S.nextUp=function(){var n=Date.now()/1000,a=S.next;for(var i=0;i<a.length;i++)if(a[i][0]>=n)return a[i][1];return"base"};
 S.apply=function(){D.setAttribute("data-team",S.page||S.nextUp())};
-var m;try{m=localStorage.getItem("sfbaytix-theme")}catch(e){m=null}
-D.setAttribute("data-theme",m==="dark"?"dark":"light");S.apply();})();
+try{localStorage.removeItem("sfbaytix-theme")}catch(e){}
+D.setAttribute("data-theme","light");S.apply();})();
 </script>
 <title>Golden State Valkyries tickets, home schedule, parking | SF Bay Tix</title>
 <meta name="description" content="Golden State Valkyries home games: get-in prices when sourced, dates, parking and getting there.">
@@ -26,20 +26,11 @@ D.setAttribute("data-theme",m==="dark"?"dark":"light");S.apply();})();
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
 <a class="brand" href="../../"><span class="brand-name">SF Bay <span class="brand-accent">Tix</span></span><span class="brand-sub">Unofficial tickets, parking, and game-night guides for the Bay Area</span></a>
-<nav class="site" aria-label="Site"><a href="../../">Home</a><a href="../../#schedule">Schedule</a><a href="../../venues/">Venues</a></nav>
-<div class="header-tools"><button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to dark color theme">
-  <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-    <circle cx="12" cy="12" r="4"></circle>
-    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
-  </svg>
-  <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M21 14.3A8.5 8.5 0 1 1 9.7 3 7 7 0 0 0 21 14.3z"></path>
-  </svg>
-</button></div>
+<nav class="site" aria-label="Site"><a href="../../">Schedule</a><a href="../../teams/">Teams</a><a href="../../venues/">Venues</a></nav>
 </div></header>
 <main id="main"><div class="wrap"><p class="crumbs"><a href="../../">Home</a> · Teams</p><h1 class="page">Golden State Valkyries home games</h1><p class="lede">WNBA · Chase Center</p><p class="lede">No upcoming home games in the public feed yet. The next season schedule may not be published; this page updates when it appears.</p></div></main>
 <footer class="site"><div class="wrap">
-<p><strong>SF Bay Tix</strong> is a free, unofficial fan guide at <a href="https://byse-lab.github.io/sfbaytix">byse-lab.github.io/sfbaytix</a>.</p>
+<p><strong>SF Bay Tix</strong> is a free, unofficial fan guide.</p>
 <p class="disclaimer">This site is not affiliated with, endorsed by, or associated with any team, league, venue, ticketing company, or sponsor mentioned, including the Golden State Warriors, Golden State Valkyries, San Francisco 49ers, San Francisco Giants, San Jose Sharks, San Jose Earthquakes, Bay FC, the NBA, WNBA, NFL, MLB, NHL, MLS, NWSL, UC Berkeley, Stanford, Chase Center, Levi&rsquo;s Stadium, Oracle Park, PayPal Park, or SAP Center. Names appear only to identify events and public sources. No official logos or marks are used. Some links may become affiliate links, which would be marked.</p>
 </div></footer>
 <script src="../../assets/theme.js" defer></script>
