@@ -184,19 +184,25 @@ h2 {
   color: var(--ink);
 }
 .schedule { list-style: none; padding: 0; margin: 0; }
-.schedule li { border-top: 1px solid var(--line); }
-.schedule li[hidden] { display: none; }
-.schedule a {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  gap: 0.15rem 0.7rem;
-  align-items: start;
-  padding: 0.75rem 0.15rem 0.75rem 0.7rem;
-  text-decoration: none;
-  color: inherit;
+.schedule li {
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: stretch;
   border-left: 5px solid var(--team-primary, var(--accent));
 }
-.schedule a:hover { background: var(--inset); }
+.schedule li[hidden] { display: none; }
+.schedule a.row-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.15rem 0.7rem;
+  align-items: start;
+  padding: 0.75rem 0.4rem 0.75rem 0.7rem;
+  text-decoration: none;
+  color: inherit;
+}
+.schedule a.row-main:hover { background: var(--inset); }
 .schedule .event-mark {
   grid-column: 1;
   grid-row: 1 / span 3;
@@ -206,21 +212,6 @@ h2 {
   gap: 0.3rem;
 }
 .schedule .when { color: var(--muted); font-size: 0.86rem; grid-column: 2; }
-.schedule .price {
-  font-weight: 700;
-  white-space: nowrap;
-  grid-column: 3;
-  grid-row: 1 / span 3;
-  align-self: center;
-  color: var(--price-color, var(--accent));
-  font-size: 1.15rem;
-}
-.schedule .price.no-price {
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--muted);
-  letter-spacing: 0;
-}
 .schedule .who { font-weight: 700; grid-column: 2; color: var(--ink); }
 .schedule .chip-row {
   display: flex;
@@ -261,7 +252,7 @@ h2 {
   flex-shrink: 0;
   --icon-rim: var(--paper);
 }
-.schedule a:hover .team-icon {
+.schedule a.row-main:hover .team-icon {
   --icon-rim: var(--inset);
 }
 .team-chip {
@@ -527,7 +518,6 @@ header.site .brand { grid-column: 1; }
 header.site nav.site { grid-column: 1 / -1; }
 @media (max-width: 560px) {
   .facts { grid-template-columns: 1fr; }
-  .schedule .price { grid-column: 3; grid-row: 1 / span 3; }
 }
 @media (min-width: 720px) {
   header.site .wrap {
@@ -550,7 +540,7 @@ header.site nav.site { grid-column: 1 / -1; }
 /* Dark mode: team-primary bars can vanish on dark pages (navy, deep teal); use the team's light listing color there. */
 html[data-theme="dark"] .hero { border-top-color: var(--price-color, var(--team-primary, var(--accent))); }
 html[data-theme="dark"] h1.page { border-left-color: var(--price-color, var(--team-primary, var(--accent))); }
-html[data-theme="dark"] .schedule a { border-left-color: var(--price-color, var(--team-primary, var(--accent))); }
+html[data-theme="dark"] .schedule li { border-left-color: var(--price-color, var(--team-primary, var(--accent))); }
 html[data-theme="dark"] .team-pill { border-color: var(--price-color, var(--line)); box-shadow: inset 0 -3px 0 var(--price-color, var(--accent)); }
 
 /* Multi-venue extras. Team color variables are written to assets/teams.css at build time. */
@@ -574,3 +564,39 @@ html[data-theme="dark"] .team-pill { border-color: var(--price-color, var(--line
 .watch-list > li > strong { display: inline-block; min-width: 4.5rem; color: var(--ink); }
 .watch-list ul { margin: 0.25rem 0 0.25rem 1.1rem; padding: 0; }
 .fact .tv-value { font-size: 1.05rem; line-height: 1.3; }
+
+/* Game page summary grid (Dec 1, 2026): one grid on every game page, all teams.
+   Price | Odds / Venue | TV / Promo | (empty). 2 columns on desktop AND mobile. See multi/gamegrid.py. */
+.facts.game-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+.game-grid .fact { min-width: 0; min-height: 6.6rem; overflow-wrap: anywhere; }
+.game-grid .fact-spacer { background: transparent; padding: 0; min-height: 0; }
+.game-grid .fact .value { font-size: 1.1rem; line-height: 1.25; }
+.game-grid .fact .value.price { font-size: 1.3rem; }
+.game-grid .fact .value.no-price { color: var(--ink); }
+.game-grid .fact .hint { line-height: 1.35; }
+.fact-spacer { pointer-events: none; }
+.ext-link { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.ext-link:hover { color: var(--accent-hover, var(--accent)); }
+.ext-icon { display: inline-block; margin-left: 0.15em; font-size: 0.85em; text-decoration: none; }
+.tile-link { display: inline-flex; align-items: center; min-height: 44px; }
+.promo-list { margin: 0.4rem 0 0.6rem 1.1rem; padding: 0; }
+.promo-list li { margin: 0.3rem 0; }
+@media (max-width: 560px) {
+  .facts.game-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+  .game-grid .fact { padding: 0.55rem 0.6rem; min-height: 7.4rem; }
+  .game-grid .fact .label { font-size: 0.66rem; }
+  .game-grid .fact .value { font-size: 1rem; }
+  .game-grid .fact .hint { font-size: 0.72rem; }
+}
+
+/* Schedule rows: matchup/date link to our game page; the price/tickets element is its own link to the official tickets page. */
+.schedule a.row-tix {
+  flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 0.1rem;
+  min-width: 44px; min-height: 44px; padding: 0.5rem 0.7rem 0.5rem 0.5rem; text-decoration: none; color: inherit;
+  border-left: 1px solid var(--line); text-align: right;
+}
+.schedule a.row-tix:hover { background: var(--inset); }
+.row-tix .tix-cta { font-weight: 700; font-size: 0.95rem; color: var(--price-color, var(--accent)); white-space: nowrap; text-decoration: underline; text-underline-offset: 2px; }
+.row-tix .tix-price { font-size: 0.75rem; color: var(--muted); white-space: nowrap; }
+.row-tix .tix-price:not(.no-price) { font-size: 1.05rem; font-weight: 700; color: var(--ink); }
+.row-tix:focus-visible, .row-main:focus-visible, .tile-link:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
