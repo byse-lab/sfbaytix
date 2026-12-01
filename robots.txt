@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://byse-lab.github.io/sfbaytix/sitemap.xml

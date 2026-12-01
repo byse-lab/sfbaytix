@@ -1,0 +1,556 @@
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("fonts/IBMPlexSans-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+/* SF Bay Tix — sfbaytix.com. Light is the default (also with JS off). Dark: html[data-theme="dark"].
+   Base palette = navy + sunset gold. Per-team palettes are html[data-team="..."] rules in teams.css. */
+:root {
+  --navy: #0f1b2d;
+  --navy-deep: #0b1422;
+  --ink: #0f1b2d;
+  --muted: #5a5348;
+  --paper: #faf8f4;
+  --card: #ffffff;
+  --line: #e2ddd4;
+  --black: #0f1b2d;
+  --accent: #9a4b0d;
+  --accent-hover: #7a3a0c;
+  --accent-deep: #8b4510;
+  --on-accent: #ffffff;
+  --warn: #9a4b0d;
+  --inset: #f0ebe3;
+  --input-bg: #ffffff;
+  --chrome: #ffffff;
+  --highlight: #f0a04a;
+  --hdr-bg: var(--chrome);
+  --hdr-ink: var(--ink);
+  --hdr-link: var(--accent);
+  --hdr-muted: var(--muted);
+  --hdr-line: var(--accent);
+  --shadow: 0 1px 0 rgba(15, 27, 45, 0.06);
+  --radius: 14px;
+  --max: 42rem;
+  --font: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  --display: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --team-primary: var(--accent);
+  --team-accent: var(--accent);
+  --chip-bg: var(--accent);
+  --chip-fg: var(--on-accent);
+  --price-color: var(--accent);
+  color-scheme: light;
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #f4efe6;
+  --muted: #b7b3a9;
+  --paper: #0f1b2d;
+  --card: #17243a;
+  --line: #2a3a54;
+  --black: #0b1422;
+  --accent: #f0a04a;
+  --accent-hover: #f3b15c;
+  --accent-deep: #e8943a;
+  --on-accent: #0f1b2d;
+  --warn: #f0a04a;
+  --inset: #1c2c45;
+  --input-bg: #0f1b2d;
+  --chrome: #0b1422;
+  --shadow: 0 1px 0 rgba(0, 0, 0, 0.2);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-text-size-adjust: 100%;
+}
+img { max-width: 100%; height: auto; }
+a { color: var(--accent); text-underline-offset: 0.12em; }
+a:hover { color: var(--accent-hover); }
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.skip {
+  position: absolute; left: -999px; top: 0;
+  background: #0f1b2d; color: #f4efe6; padding: 0.5rem 0.75rem;
+}
+.skip:focus { left: 0.5rem; top: 0.5rem; z-index: 20; }
+.wrap { width: min(var(--max), calc(100% - 2rem)); margin-inline: auto; }
+header.site {
+  background: var(--hdr-bg);
+  color: var(--hdr-ink);
+  padding: 0.9rem 0 1rem;
+  border-bottom: 3px solid var(--hdr-line);
+}
+header.site a { color: var(--hdr-ink); text-decoration: none; }
+header.site a:hover { color: var(--hdr-link); }
+.brand { display: flex; flex-direction: column; gap: 0.15rem; }
+.brand-name {
+  font-family: var(--display);
+  font-size: 1.45rem;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.brand-accent { color: var(--hdr-link); }
+.brand-sub { font-size: 0.82rem; color: var(--hdr-muted); max-width: 32rem; }
+nav.site {
+  margin-top: 0.7rem;
+  display: flex; flex-wrap: wrap; gap: 0.4rem 1rem;
+  font-size: 0.92rem;
+}
+nav.site a { color: var(--hdr-link); }
+nav.site a:hover { color: var(--hdr-ink); text-decoration: underline; }
+main { padding: 1.25rem 0 2.5rem; }
+.hero {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.15rem 1.15rem 1.25rem;
+  box-shadow: var(--shadow);
+  border-top: 6px solid var(--team-primary, var(--accent));
+}
+.kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 0 0 0.35rem;
+}
+h1.page {
+  border-left: 5px solid var(--team-primary, var(--accent));
+  padding-left: 0.75rem;
+}
+.hero h1, h1.page {
+  font-family: var(--display);
+  font-size: clamp(1.6rem, 5vw, 2.15rem);
+  line-height: 1.15;
+  margin: 0 0 0.35rem;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.meta { color: var(--muted); margin: 0 0 0.9rem; }
+.facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem;
+  margin: 0 0 1rem;
+}
+.fact {
+  background: var(--inset);
+  border-radius: 10px;
+  padding: 0.65rem 0.75rem;
+}
+.fact .label { display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; }
+.fact .value { display: block; font-weight: 700; font-size: 1.15rem; margin-top: 0.1rem; }
+.fact .value.price { color: var(--price-color, var(--accent)); font-size: 1.55rem; }
+.fact .hint { display: block; font-size: 0.78rem; color: var(--muted); margin-top: 0.15rem; }
+.hero-actions, .btn-row {
+  display: flex; flex-wrap: wrap; gap: 0.5rem;
+  margin-top: 0.4rem;
+}
+.btn {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--on-accent) !important;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 0.55rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  border: 1.5px solid var(--accent);
+}
+.btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--on-accent) !important; }
+.btn.secondary {
+  background: transparent;
+  color: var(--accent) !important;
+  border: 1.5px solid var(--accent);
+}
+.btn.secondary:hover { background: var(--inset); color: var(--accent-hover) !important; }
+h2 {
+  font-family: var(--display);
+  font-size: 1.35rem;
+  margin: 2rem 0 0.7rem;
+  color: var(--ink);
+}
+.schedule { list-style: none; padding: 0; margin: 0; }
+.schedule li { border-top: 1px solid var(--line); }
+.schedule li[hidden] { display: none; }
+.schedule a {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.15rem 0.7rem;
+  align-items: start;
+  padding: 0.75rem 0.15rem 0.75rem 0.7rem;
+  text-decoration: none;
+  color: inherit;
+  border-left: 5px solid var(--team-primary, var(--accent));
+}
+.schedule a:hover { background: var(--inset); }
+.schedule .event-mark {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  align-self: center;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.schedule .when { color: var(--muted); font-size: 0.86rem; grid-column: 2; }
+.schedule .price {
+  font-weight: 700;
+  white-space: nowrap;
+  grid-column: 3;
+  grid-row: 1 / span 3;
+  align-self: center;
+  color: var(--price-color, var(--accent));
+  font-size: 1.15rem;
+}
+.schedule .price.no-price {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0;
+}
+.schedule .who { font-weight: 700; grid-column: 2; color: var(--ink); }
+.schedule .chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.5rem;
+  align-items: center;
+  grid-column: 2;
+  font-size: 0.8rem;
+}
+.mono-badge {
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.62rem;
+  letter-spacing: 0.01em;
+  background: var(--chip-bg, var(--accent));
+  color: var(--chip-fg, var(--on-accent));
+  line-height: 1;
+  flex-shrink: 0;
+}
+.mono-badge.is-long { font-size: 0.5rem; letter-spacing: 0; }
+.sport-glyph {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--price-color, var(--ink));
+  flex-shrink: 0;
+  display: block;
+}
+.schedule .team-icon,
+.event-mark .team-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  display: block;
+  flex-shrink: 0;
+  --icon-rim: var(--paper);
+}
+.schedule a:hover .team-icon {
+  --icon-rim: var(--inset);
+}
+.team-chip {
+  display: inline-block;
+  background: var(--chip-bg, var(--accent));
+  color: var(--chip-fg, var(--on-accent));
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.14rem 0.48rem;
+  border-radius: 999px;
+  line-height: 1.2;
+}
+.venue-chip {
+  color: var(--muted);
+  font-weight: 600;
+}
+.lede { margin: 0 0 1rem; }
+.section {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1rem 1.1rem 1.15rem;
+  margin: 0.85rem 0;
+}
+.section h2 { margin-top: 0; }
+.section p:last-child, .section ul:last-child { margin-bottom: 0; }
+.source, .fine {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.placeholder-note {
+  font-size: 0.85rem;
+  background: var(--inset);
+  border: 1px solid var(--accent-deep);
+  color: var(--ink);
+  padding: 0.55rem 0.7rem;
+  border-radius: 8px;
+  margin: 0.6rem 0;
+}
+.aff-list { list-style: none; padding: 0; margin: 0.4rem 0 0; }
+.aff-list li { margin: 0.35rem 0; }
+.signup {
+  background: var(--chrome);
+  color: var(--ink);
+  border-radius: var(--radius);
+  padding: 1.15rem 1.15rem 1.25rem;
+  margin-top: 2rem;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--highlight);
+}
+.signup h2 { color: var(--ink); margin-top: 0; }
+.signup p { color: var(--muted); }
+.signup label { font-weight: 700; display: block; margin-bottom: 0.35rem; }
+.signup .row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.6rem; }
+.signup input {
+  flex: 1 1 12rem;
+  padding: 0.6rem 0.7rem;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--input-bg);
+  color: var(--ink);
+  font: inherit;
+}
+.signup button {
+  font: inherit;
+  font-weight: 700;
+  padding: 0.6rem 0.9rem;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.signup button:disabled, .signup input:disabled { opacity: 0.7; cursor: not-allowed; }
+.crumbs { font-size: 0.88rem; color: var(--muted); margin: 0 0 0.8rem; }
+.crumbs a { color: var(--accent); }
+footer.site {
+  background: var(--hdr-bg);
+  color: var(--hdr-muted);
+  padding: 1.4rem 0 2rem;
+  font-size: 0.88rem;
+  border-top: 3px solid var(--hdr-line);
+}
+footer.site a { color: var(--hdr-link); }
+footer.site .disclaimer {
+  border-top: 1px solid color-mix(in srgb, var(--hdr-muted) 40%, transparent);
+  margin-top: 1rem;
+  padding-top: 1rem;
+  color: var(--hdr-muted);
+}
+.guides { display: grid; gap: 0.7rem; }
+.guide-card {
+  display: block;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  text-decoration: none;
+  color: inherit;
+}
+.guide-card strong { display: block; color: var(--accent); }
+.pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1rem; }
+.team-pill {
+  display: inline-block;
+  padding: 0.35rem 0.75rem;
+  border: 1.5px solid var(--team-primary, var(--line));
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.88rem;
+  text-decoration: none;
+  box-shadow: inset 0 -3px 0 var(--team-primary, var(--accent));
+}
+.team-pill:hover { background: var(--inset); color: var(--ink); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1rem 0; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0);
+  white-space: nowrap; border: 0;
+}
+.team-filter-wrap {
+  margin: 0 0 1rem;
+}
+.team-filter {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.45rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  padding: 0.15rem 0.15rem 0.55rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+.team-filter::-webkit-scrollbar { height: 6px; }
+.team-filter::-webkit-scrollbar-thumb { background: var(--line); border-radius: 99px; }
+.filter-chip {
+  appearance: none;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  margin: 0;
+  padding: 0.38rem 0.7rem 0.38rem 0.38rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  cursor: pointer;
+  text-decoration: none;
+}
+.filter-chip:hover { background: var(--inset); }
+.filter-chip:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.filter-chip .mono-dot {
+  width: 1.45rem;
+  height: 1.45rem;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.52rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  background: var(--chip-bg, var(--accent));
+  color: var(--chip-fg, var(--on-accent));
+  flex-shrink: 0;
+}
+.filter-chip .mono-dot.is-long { font-size: 0.42rem; }
+.filter-chip .team-icon {
+  width: 1.75rem;
+  height: 1.75rem;
+  display: block;
+  flex-shrink: 0;
+  --icon-rim: var(--card);
+}
+.filter-chip:hover .team-icon { --icon-rim: var(--inset); }
+.filter-chip.is-selected .team-icon { --icon-rim: var(--chip-bg, var(--accent)); }
+.filter-chip.is-all.is-selected .team-icon { --icon-rim: var(--accent); }
+.filter-chip.is-all .mono-dot {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 0.58rem;
+}
+.filter-chip.is-selected {
+  background: var(--chip-bg, var(--accent));
+  color: var(--chip-fg, var(--on-accent));
+  border-color: var(--chip-bg, var(--accent));
+}
+.filter-chip.is-all.is-selected {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+}
+.filter-chip.is-selected .mono-dot {
+  background: transparent;
+  color: var(--chip-fg, var(--on-accent));
+  box-shadow: inset 0 0 0 1.5px var(--chip-fg, var(--on-accent));
+}
+.filter-chip.is-all.is-selected .mono-dot {
+  color: var(--on-accent);
+  box-shadow: inset 0 0 0 1.5px var(--on-accent);
+}
+.filter-more, .filter-empty { font-size: 0.9rem; margin: 0.35rem 0 0.8rem; }
+.filter-empty { color: var(--muted); }
+@media (min-width: 720px) {
+  .team-filter {
+    flex-wrap: wrap;
+    overflow: visible;
+    scroll-snap-type: none;
+    padding-bottom: 0.15rem;
+  }
+}
+
+.header-tools {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+  display: flex;
+  gap: 0.45rem;
+  position: relative;
+}
+.theme-toggle {
+  appearance: none;
+  background: transparent;
+  border: 1.5px solid var(--hdr-link);
+  color: var(--hdr-link);
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+  font: inherit;
+}
+.theme-toggle:hover {
+  background: color-mix(in srgb, var(--hdr-link) 22%, transparent);
+}
+.theme-toggle:focus-visible { outline-color: var(--hdr-link); }
+.theme-toggle svg { display: block; }
+html[data-theme="dark"] .theme-icon-moon { display: none; }
+html:not([data-theme="dark"]) .theme-icon-sun { display: none; }
+header.site .wrap {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: 0.35rem 0.8rem;
+}
+header.site .brand { grid-column: 1; }
+header.site nav.site { grid-column: 1 / -1; }
+@media (max-width: 560px) {
+  .facts { grid-template-columns: 1fr; }
+  .schedule .price { grid-column: 3; grid-row: 1 / span 3; }
+}
+@media (min-width: 720px) {
+  header.site .wrap {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  nav.site {
+    margin-top: 0;
+    margin-left: auto;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+  .brand { flex: 1 1 auto; min-width: 12rem; }
+  .brand-sub { max-width: 22rem; }
+  .header-tools { align-self: center; }
+}
+
+/* Dark mode: team-primary bars can vanish on dark pages (navy, deep teal); use the team's light listing color there. */
+html[data-theme="dark"] .hero { border-top-color: var(--price-color, var(--team-primary, var(--accent))); }
+html[data-theme="dark"] h1.page { border-left-color: var(--price-color, var(--team-primary, var(--accent))); }
+html[data-theme="dark"] .schedule a { border-left-color: var(--price-color, var(--team-primary, var(--accent))); }
+html[data-theme="dark"] .team-pill { border-color: var(--price-color, var(--line)); box-shadow: inset 0 -3px 0 var(--price-color, var(--accent)); }
+
+/* Multi-venue extras. Team color variables are written to assets/teams.css at build time. */
