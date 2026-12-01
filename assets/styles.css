@@ -567,3 +567,10 @@ html[data-theme="dark"] .team-pill { border-color: var(--price-color, var(--line
 .team-card .event-mark { flex: 0 0 auto; }
 .team-card-text { display: flex; flex-direction: column; gap: 0.1rem; }
 .team-card-text strong { color: var(--price-color, var(--accent)); }
+
+/* Watch and listen (Dec 1, 2026): TV / Stream / Radio lines on game and team pages */
+.watch-list { list-style: none; margin: 0.5rem 0 0.75rem; padding: 0; display: grid; gap: 0.5rem; }
+.watch-list > li { padding-left: 0; }
+.watch-list > li > strong { display: inline-block; min-width: 4.5rem; color: var(--ink); }
+.watch-list ul { margin: 0.25rem 0 0.25rem 1.1rem; padding: 0; }
+.fact .tv-value { font-size: 1.05rem; line-height: 1.3; }
