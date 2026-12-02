@@ -582,75 +582,77 @@ html[data-theme="dark"] .team-pill { border-color: var(--price-color, var(--line
 .row-tix .tix-price:not(.no-price) { font-size: 1.05rem; font-weight: 700; color: var(--ink); }
 .row-tix:focus-visible, .row-main:focus-visible, .tile-link:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
 
-/* ---- Get-in price panel: the standout panel. Fixed navy + sunset gold in both modes (chrome palette); Sharks / Bay FC add a team-teal top rule. ---- */
+/* ---- Get-in price panel: the standout panel. A white card in BOTH light and dark mode (it pops on the navy dark page), with a
+   sunset-gold border and top bar, a big shadow and a larger heading. Sharks / Bay FC swap the gold top bar for team teal. ---- */
 .price-panel {
-  --pp-navy: #0f1b2d; --pp-gold: #f0a04a; --pp-ink: #f4efe6; --pp-mute: #c3bfb5;
-  background: linear-gradient(180deg, #14233b 0%, var(--pp-navy) 100%); color: var(--pp-ink);
-  border: 2px solid var(--pp-gold); border-radius: var(--radius); padding: 1.1rem 1.1rem 1rem;
-  box-shadow: 0 6px 22px rgba(15, 27, 45, 0.28);
+  --pp-navy: #0f1b2d; --pp-gold: #f0a04a; --pp-gold-deep: #9a4b0d; --pp-ink: #0f1b2d; --pp-mute: #5a5348; --pp-line: #e2ddd4; --pp-inset: #f7f3ec;
+  background: #ffffff; color: var(--pp-ink);
+  border: 2px solid var(--pp-gold); border-top: 8px solid var(--pp-gold); border-radius: var(--radius); padding: 1.2rem 1.2rem 1.1rem;
+  box-shadow: 0 10px 28px rgba(15, 27, 45, 0.22), 0 2px 6px rgba(15, 27, 45, 0.12);
 }
-html[data-theme="dark"] .price-panel { background: linear-gradient(180deg, #1a2c47 0%, #0b1422 100%); }
-.team-sharks .price-panel, .team-bay-fc .price-panel { border-top: 6px solid var(--team-primary); }
-.price-panel h2 { color: var(--pp-gold); margin: 0; font-size: 1.35rem; letter-spacing: 0.01em; }
-.price-panel .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
-.price-panel a { color: var(--pp-gold); }
+html[data-theme="dark"] .price-panel { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(240, 160, 74, 0.35); }
+.team-sharks .price-panel, .team-bay-fc .price-panel { border-top-color: var(--team-primary); }
+.price-panel h2 { color: var(--pp-navy); margin: 0; font-size: 1.7rem; line-height: 1.1; letter-spacing: -0.01em; }
+.price-panel .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.9rem; }
+.price-panel a { color: var(--pp-gold-deep); }
 .price-panel .fine { color: var(--pp-mute); }
 .example-badge {
   display: inline-block; background: #ffe066; color: #3b2f00; border: 2px dashed #3b2f00; border-radius: 6px;
   padding: 0.15rem 0.5rem; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em;
 }
-.example-banner { background: #ffe066; color: #3b2f00; border-radius: 8px; padding: 0.5rem 0.7rem; margin: 0 0 0.8rem; font-size: 0.85rem; }
+.example-banner { background: #ffe066; color: #3b2f00; border-radius: 8px; padding: 0.5rem 0.7rem; margin: 0 0 0.9rem; font-size: 0.85rem; }
 .site-row { list-style: none; margin: 0 0 0.9rem; padding: 0; display: grid; gap: 0.6rem; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); }
 .site-row > li { display: flex; padding: 0; min-width: 0; }
 .site-box {
   flex: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 0.1rem;
   min-height: 6.2rem; padding: 0.65rem 0.7rem; border-radius: 10px; text-decoration: none; min-width: 0;
-  background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(240, 160, 74, 0.45); color: var(--pp-ink) !important;
+  background: var(--pp-inset); border: 1px solid var(--pp-line); color: var(--pp-ink) !important;
 }
-a.site-box:hover { background: rgba(240, 160, 74, 0.16); border-color: var(--pp-gold); }
-a.site-box:focus-visible, .best-link:focus-visible, .price-panel .btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+a.site-box:hover { background: #fff3e0; border-color: var(--pp-gold); }
+a.site-box:focus-visible, .best-link:focus-visible, .price-panel .btn:focus-visible { outline: 3px solid var(--pp-navy); outline-offset: 2px; }
 .site-name { font-weight: 700; font-size: 0.95rem; line-height: 1.2; overflow-wrap: anywhere; }
 .site-label { font-size: 0.7rem; color: var(--pp-mute); text-transform: uppercase; letter-spacing: 0.06em; }
-.site-price { font-size: 1.5rem; font-weight: 800; color: var(--pp-gold); line-height: 1.1; }
+.site-price { font-size: 1.5rem; font-weight: 800; color: var(--pp-navy); line-height: 1.1; }
 .site-empty { color: var(--pp-mute); }
 .site-soon { font-size: 0.7rem; color: var(--pp-mute); }
-.site-box.is-empty { border-style: dashed; border-color: rgba(195, 191, 181, 0.4); }
+.site-box.is-empty { border-style: dashed; background: #fbf9f5; }
 .best-card {
-  display: flex; flex-direction: column; gap: 0.2rem; align-items: flex-start; margin: 0 0 0.9rem; padding: 0.9rem 1rem;
-  border-radius: 12px; background: var(--pp-gold); color: var(--pp-navy);
+  display: flex; flex-direction: column; gap: 0.2rem; align-items: flex-start; margin: 0 0 0.9rem; padding: 1rem 1.1rem;
+  border-radius: 12px; background: var(--pp-gold); color: var(--pp-navy); box-shadow: inset 0 0 0 2px rgba(15, 27, 45, 0.12);
 }
-.best-card.is-empty { background: rgba(240, 160, 74, 0.12); color: var(--pp-ink); border: 2px dashed var(--pp-gold); }
+.best-card.is-empty { background: #fff7ea; color: var(--pp-ink); border: 2px dashed var(--pp-gold); box-shadow: none; }
 .best-label { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; }
-.best-card.is-empty .best-label { color: var(--pp-gold); }
-.best-price { font-size: 2.2rem; font-weight: 800; line-height: 1.05; }
-.best-soon { font-size: 1.5rem; }
+.best-card.is-empty .best-label { color: var(--pp-gold-deep); }
+.best-price { font-size: 2.4rem; font-weight: 800; line-height: 1.05; }
+.best-soon { font-size: 1.6rem; }
 .best-seat { font-weight: 600; }
 .best-site { font-size: 0.9rem; }
 .price-panel .best-link, .price-panel a.btn.best-link {
   margin-top: 0.4rem; display: inline-flex; align-items: center; min-height: 44px; padding: 0.55rem 1rem; border-radius: 10px;
-  background: var(--pp-navy); color: var(--pp-gold) !important; border: 2px solid var(--pp-navy); font-weight: 700; text-decoration: none;
+  background: var(--pp-navy); color: #ffffff !important; border: 2px solid var(--pp-navy); font-weight: 700; text-decoration: none;
 }
 .price-panel .best-link:hover { background: #000; }
 .price-panel .btn-row { margin: 0 0 0.8rem; }
 .price-panel .btn-row .btn {
-  min-height: 44px; display: inline-flex; align-items: center; background: transparent; color: var(--pp-gold) !important;
-  border: 2px solid var(--pp-gold); font-weight: 700; text-decoration: none;
+  min-height: 44px; display: inline-flex; align-items: center; background: var(--pp-navy); color: #ffffff !important;
+  border: 2px solid var(--pp-navy); font-weight: 700; text-decoration: none;
 }
-.price-panel .btn-row .btn:hover { background: var(--pp-gold); color: var(--pp-navy) !important; }
+.price-panel .btn-row .btn:hover { background: var(--pp-gold); border-color: var(--pp-gold); color: var(--pp-navy) !important; }
 .price-note { margin: 0; font-size: 0.8rem; }
 @media (max-width: 640px) {
   .site-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .best-price { font-size: 2rem; }
+  .best-price { font-size: 2.1rem; }
+  .price-panel h2 { font-size: 1.5rem; }
 }
 .tracker-figure { margin: 0 0 0.8rem; color: var(--pp-ink); }
 
 /* ---- Odds, Promo, Parking panels ---- */
 .btn-row .btn.secondary { min-height: 44px; display: inline-flex; align-items: center; }
-.promo-cards { list-style: none; margin: 0.6rem 0 0.4rem; padding: 0; display: grid; gap: 0.9rem; grid-template-columns: repeat(auto-fill, minmax(11rem, 17rem)); }
-.promo-card { display: flex; flex-direction: column; gap: 0.25rem; padding: 0; }
-.promo-img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); background: var(--inset); display: block; }
-.promo-fallback { display: flex; align-items: center; justify-content: center; }
-.promo-name { font-weight: 700; font-size: 1.05rem; line-height: 1.25; margin-top: 0.2rem; }
+.promo-cards { list-style: none; margin: 0.6rem 0 0.4rem; padding: 0; display: grid; gap: 1.1rem; grid-template-columns: minmax(0, 1fr); }
+.promo-card { display: flex; flex-direction: column; align-items: flex-start; gap: 0.25rem; padding: 0; }
+.promo-img { display: block; max-width: 100%; max-height: 17rem; width: auto; height: auto; border-radius: 10px; border: 1px solid var(--line); background: var(--inset); }
+.promo-name { font-weight: 700; font-size: 1.05rem; line-height: 1.25; margin-top: 0.3rem; }
 .promo-detail { line-height: 1.35; }
 .promo-kind { text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.7rem; }
-.promo-credit { margin: 0 0 0.4rem; }
+.promo-credit { margin: 0; }
+.promo-credit .tile-link { font-size: 0.8rem; }
