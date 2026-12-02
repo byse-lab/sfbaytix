@@ -582,16 +582,15 @@ html[data-theme="dark"] .team-pill { border-color: var(--price-color, var(--line
 .row-tix .tix-price:not(.no-price) { font-size: 1.05rem; font-weight: 700; color: var(--ink); }
 .row-tix:focus-visible, .row-main:focus-visible, .tile-link:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
 
-/* ---- Get-in price panel: the standout panel. A white card in BOTH light and dark mode (it pops on the navy dark page), with a
-   sunset-gold border and top bar, a big shadow and a larger heading. Sharks / Bay FC swap the gold top bar for team teal. ---- */
+/* ---- Get-in price panel: the standout panel. A white card in BOTH light and dark mode (it pops on the navy dark page), with an even
+   2px sunset-gold border on all sides (same on every team, no top bar), a big shadow and a larger heading. ---- */
 .price-panel {
   --pp-navy: #0f1b2d; --pp-gold: #f0a04a; --pp-gold-deep: #9a4b0d; --pp-ink: #0f1b2d; --pp-mute: #5a5348; --pp-line: #e2ddd4; --pp-inset: #f7f3ec;
   background: #ffffff; color: var(--pp-ink);
-  border: 2px solid var(--pp-gold); border-top: 8px solid var(--pp-gold); border-radius: var(--radius); padding: 1.2rem 1.2rem 1.1rem;
+  border: 2px solid var(--pp-gold); border-radius: var(--radius); padding: 1.2rem 1.2rem 1.1rem;
   box-shadow: 0 10px 28px rgba(15, 27, 45, 0.22), 0 2px 6px rgba(15, 27, 45, 0.12);
 }
 html[data-theme="dark"] .price-panel { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(240, 160, 74, 0.35); }
-.team-sharks .price-panel, .team-bay-fc .price-panel { border-top-color: var(--team-primary); }
 .price-panel h2 { color: var(--pp-navy); margin: 0; font-size: 1.7rem; line-height: 1.1; letter-spacing: -0.01em; }
 .price-panel .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.9rem; }
 .price-panel a { color: var(--pp-gold-deep); }
