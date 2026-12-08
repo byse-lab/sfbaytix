@@ -25,7 +25,7 @@
     items.forEach(function (li) {
       var show = id === "all" || li.getAttribute("data-team") === id;
       li.hidden = !show;
-      if (show) shown += 1;
+      if (show && !li.hasAttribute("data-auto-hidden")) shown += 1;
     });
     var name = chosen ? (chosen.getAttribute("data-name") || "").trim() : "";
     if (empty) {
@@ -80,5 +80,6 @@
     apply(buttons[next].getAttribute("data-filter"), { focus: true, scroll: true });
   });
 
+  window.SFBT_FILTER_REFRESH = function () { var b = selectedButton(); apply(b.getAttribute("data-filter")); };
   apply("all");
 })();

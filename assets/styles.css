@@ -655,3 +655,28 @@ a.site-box:focus-visible, .best-link:focus-visible, .price-panel .btn:focus-visi
 .promo-kind { text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.7rem; }
 .promo-credit { margin: 0; }
 .promo-credit .tile-link { font-size: 0.8rem; }
+
+/* ---- Home "Next up" hero card (Dec 8, 2026): same look as the game-page Get-in price card (white/elevated, even 2px border on all
+   sides, same radius, no thick top bar, no heavy shadow) but the border is the NEXT GAME's team color (gold if there is none). ---- */
+.hero {
+  --hero-border: var(--team-primary, #f0a04a);
+  background: #ffffff;
+  border: 2px solid var(--hero-border);
+  border-top: 2px solid var(--hero-border);
+  border-radius: var(--radius);
+  box-shadow: 0 6px 18px rgba(15, 27, 45, 0.12), 0 1px 3px rgba(15, 27, 45, 0.08);
+}
+html[data-theme="dark"] .hero {
+  --hero-border: var(--price-color-dark, var(--team-primary, #f0a04a));
+  background: #ffffff; color: #0f1b2d;
+  border-color: var(--hero-border);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+}
+html[data-theme="dark"] .hero .meta, html[data-theme="dark"] .hero .fine { color: #5a5348; }
+html[data-theme="dark"] .hero .kicker { color: #9a4b0d; }
+html[data-theme="dark"] .hero h1 { color: #0f1b2d; }
+html[data-theme="dark"] .hero .btn { background: #0f1b2d; border-color: #0f1b2d; color: #ffffff !important; }
+html[data-theme="dark"] .hero .btn.secondary { color: #0f1b2d !important; border-color: #0f1b2d; background: #ffffff; }
+
+/* Played games are hidden by assets/upcoming.js (attribute, so the team filter cannot un-hide them). */
+[data-auto-hidden] { display: none !important; }
