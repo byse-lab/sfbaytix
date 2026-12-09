@@ -16,6 +16,7 @@
     }
   } catch (e) {}
   function now() { return override === null ? Date.now() : override + (Date.now() - startedAt); }
+  window.SFBT_NOW = now;
   function expired(el, t) {
     var s = el.getAttribute("data-hide-after");
     if (!s) return false;
@@ -77,6 +78,27 @@
   }
 
   // Home hero: show the first candidate that has not expired.
+  function heroTitle(sec, c) {
+    var h = sec.querySelector("[data-hero-title]");
+    h.textContent = "";
+    var parts = [["t-home", c.home || c.title], ["t-vs", "vs"], ["t-opp", c.opp || ""]];
+    if (!c.home) { h.textContent = c.title; return; }
+    for (var i = 0; i < parts.length; i++) {
+      if (i) h.appendChild(document.createTextNode(" "));
+      var sp = document.createElement("span");
+      sp.className = parts[i][0];
+      sp.textContent = parts[i][1];
+      h.appendChild(sp);
+    }
+  }
+  function heroIcon(sec, team) {
+    var slot = sec.querySelector("[data-hero-icon]"), src = document.querySelector('[data-team-tile="' + team + '"] svg');
+    if (!slot || !src) return;
+    var c = src.cloneNode(true);
+    c.setAttribute("width", "140"); c.setAttribute("height", "140");
+    slot.textContent = "";
+    slot.appendChild(c);
+  }
   function hero(t) {
     var sec = document.querySelector("[data-hero]"), tag = document.getElementById("hero-candidates");
     if (!sec || !tag) return null;
@@ -90,7 +112,8 @@
     if (!pick) {   // nothing left in the window
       if (!sec.hasAttribute("data-hero-empty")) {
         sec.setAttribute("data-hero-empty", "");
-        sec.className = "hero";
+        sec.removeAttribute("data-hero-key");
+        sec.className = "hero hero-xl hero-empty";
         sec.querySelector("[data-hero-title]").textContent = "No upcoming games right now";
         sec.querySelector("[data-hero-meta]").textContent = "Check back soon for the next home game around the Bay.";
         sec.querySelector(".hero-actions").hidden = true;
@@ -98,27 +121,64 @@
       return "";
     }
     if (sec.getAttribute("data-hero-key") !== pick.key) {
+      sec.removeAttribute("data-hero-empty");
       sec.setAttribute("data-hero-key", pick.key);
-      sec.className = "hero team-" + pick.team;
-      sec.querySelector("[data-hero-title]").textContent = pick.title;
+      sec.className = "hero hero-xl team-" + pick.team;
+      heroTitle(sec, pick);
       sec.querySelector("[data-hero-meta]").textContent = pick.meta;
+      sec.querySelector(".hero-actions").hidden = false;
       sec.querySelector("[data-hero-guide]").setAttribute("href", pick.guide);
       var tk = sec.querySelector("[data-hero-tickets]");
       tk.setAttribute("href", pick.tickets);
+      if (pick.start) sec.setAttribute("data-hero-start", pick.start);
+      if (pick.tbd) sec.setAttribute("data-hero-tbd", "1"); else sec.removeAttribute("data-hero-tbd");
+      var pr = sec.querySelector("[data-hero-promo]");
+      if (pr) {
+        var kind = (pick.promo || "").split(": ")[0], rest = (pick.promo || "").slice(kind.length + 2);
+        pr.hidden = !pick.promo;
+        var k = pr.querySelector("[data-hero-promo-kind]"), x = pr.querySelector("[data-hero-promo-text]");
+        if (k) k.textContent = kind;
+        if (x) x.textContent = rest;
+      }
+      heroIcon(sec, pick.team);
     }
     return pick.team;
+  }
+
+  // The "Coming up" card for the game the hero is showing is hidden (the hero already shows it).
+  function heroDup() {
+    var sec = document.querySelector("[data-hero]");
+    if (!sec) return;
+    var key = sec.getAttribute("data-hero-key") || "";
+    var cards = document.querySelectorAll("[data-key]");
+    for (var i = 0; i < cards.length; i++) {
+      if (cards[i].getAttribute("data-key") === key) cards[i].setAttribute("data-in-hero", ""); else cards[i].removeAttribute("data-in-hero");
+    }
+  }
+
+  // Home sections made of cards disappear when every card in them is hidden.
+  function sections() {
+    var secs = document.querySelectorAll("[data-home-sec]");
+    for (var i = 0; i < secs.length; i++) {
+      var items = secs[i].querySelectorAll("[data-sec-list] > li"), any = false;
+      for (var j = 0; j < items.length; j++) if (!items[j].hasAttribute("data-auto-hidden") && !items[j].hasAttribute("data-in-hero")) { any = true; break; }
+      secs[i].hidden = !any;
+    }
   }
 
   function apply() {
     var t = now();
     var team = hero(t);
     hideRows(t);
+    heroDup();
+    sections();
     emptyStates();
     counts(t);
     var S = window.SFBT;
     if (team !== null && S && !S.page) document.documentElement.setAttribute("data-team", team || "base");
     if (window.SFBT_FILTER_REFRESH) window.SFBT_FILTER_REFRESH();
     fixFilterMessages();
+    try { document.dispatchEvent(new Event("sfbt:tick")); } catch (e) {}
   }
 
   apply();
