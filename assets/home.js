@@ -43,12 +43,21 @@
     if (hero.hasAttribute("data-hero-empty")) return;
     var t = nowFn(), start = Date.parse(hero.getAttribute("data-hero-start") || "");
     var tbd = hero.hasAttribute("data-hero-tbd");
+    var over = Date.parse(hero.getAttribute("data-hero-over") || "");
+    var fallback = hero.getAttribute("data-hero-default") || "Next up around the Bay";
+    if (!isNaN(over) && t >= over) {
+      hero.setAttribute("data-hero-state", "over");
+      els.label.textContent = "Played";
+      els.note.textContent = "This game has been played. See the team page for what\u2019s next.";
+      els.cd.hidden = true; els.note.hidden = false;
+      return;
+    }
     if (isNaN(start)) { els.cd.hidden = true; els.note.hidden = true; return; }
     var word = dayWord(start, t, tbd), state;
     if (tbd) state = "tbd"; else if (t >= start) state = "live"; else state = "soon";
     hero.setAttribute("data-hero-state", state);
     if (state === "soon") {
-      els.label.textContent = word ? word : "Next up around the Bay";
+      els.label.textContent = word ? word : fallback;
       var left = Math.max(0, Math.floor((start - t) / 1000));
       els.d.textContent = pad(Math.floor(left / 86400));
       els.h.textContent = pad(Math.floor(left % 86400 / 3600));
@@ -61,7 +70,7 @@
       els.note.textContent = mins < 1 ? "Just started." : "Started " + mins + " min ago.";
       els.cd.hidden = true; els.note.hidden = false;
     } else {
-      els.label.textContent = word ? word : "Next up around the Bay";
+      els.label.textContent = word ? word : fallback;
       els.note.textContent = "Start time to be announced. Check the team\u2019s site before you go.";
       els.cd.hidden = true; els.note.hidden = false;
     }

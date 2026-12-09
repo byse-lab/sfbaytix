@@ -813,22 +813,22 @@ html[data-theme="dark"] .hero.hero-xl { border-color: rgba(255, 255, 255, 0.2); 
 @media (min-width: 960px) { .tile-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.9rem; } }
 
 /* ---------- Schedule: date tiles ---------- */
-.home-page .schedule { display: grid; gap: 0.55rem; margin-top: 0.4rem; }
-.home-page .schedule li { border: 1px solid var(--line); border-radius: 14px; background: var(--card); overflow: hidden; }
-html[data-theme="dark"] .home-page .schedule li { border-left-color: var(--line); }
-.home-page .schedule a.row-main { grid-template-columns: 3.4rem auto minmax(0, 1fr); gap: 0.1rem 0.75rem; align-items: center; padding: 0.6rem 0.5rem 0.6rem 0.6rem; }
-.home-page .schedule .datetile { grid-column: 1; grid-row: 1 / span 3; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 3.4rem; height: 3.7rem; border-radius: 12px; line-height: 1; }
-.home-page .schedule .event-mark { grid-column: 2; }
-.home-page .schedule .who, .home-page .schedule .when, .home-page .schedule .chip-row { grid-column: 3; }
-.home-page .schedule .who { font-size: 1.02rem; line-height: 1.2; }
+:is(.home-page, .team-page) .schedule { display: grid; gap: 0.55rem; margin-top: 0.4rem; }
+:is(.home-page, .team-page) .schedule li { border: 1px solid var(--line); border-radius: 14px; background: var(--card); overflow: hidden; }
+html[data-theme="dark"] :is(.home-page, .team-page) .schedule li { border-left-color: var(--line); }
+:is(.home-page, .team-page) .schedule a.row-main { grid-template-columns: 3.4rem auto minmax(0, 1fr); gap: 0.1rem 0.75rem; align-items: center; padding: 0.6rem 0.5rem 0.6rem 0.6rem; }
+:is(.home-page, .team-page) .schedule .datetile { grid-column: 1; grid-row: 1 / span 3; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 3.4rem; height: 3.7rem; border-radius: 12px; line-height: 1; }
+:is(.home-page, .team-page) .schedule .event-mark { grid-column: 2; }
+:is(.home-page, .team-page) .schedule .who, :is(.home-page, .team-page) .schedule .when, :is(.home-page, .team-page) .schedule .chip-row { grid-column: 3; }
+:is(.home-page, .team-page) .schedule .who { font-size: 1.02rem; line-height: 1.2; }
 .dt-dow, .dt-mon { font-size: 0.64rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255, 255, 255, 0.9); }
 .dt-day { font-size: 1.5rem; font-weight: 800; margin: 0.12rem 0; letter-spacing: -0.02em; }
 [data-sched][data-collapsed]:not([data-filtered]) li[data-late] { display: none; }
 .sched-more { text-align: center; margin: 1.1rem 0 0; }
 .sched-more[hidden] { display: none; }
 .sched-more .btn { min-height: 46px; padding: 0.7rem 1.4rem; font-size: 1rem; cursor: pointer; background: transparent; font-family: inherit; }
-@media (min-width: 1000px) { .home-page .schedule { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem 0.8rem; } }
-@media (max-width: 479px) { .home-page .schedule .event-mark { display: none; } .home-page .schedule a.row-main { grid-template-columns: 3.4rem minmax(0, 1fr); } .home-page .schedule .who, .home-page .schedule .when, .home-page .schedule .chip-row { grid-column: 2; } }
+@media (min-width: 1000px) { :is(.home-page, .team-page) .schedule { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem 0.8rem; } }
+@media (max-width: 479px) { :is(.home-page, .team-page) .schedule .event-mark { display: none; } :is(.home-page, .team-page) .schedule a.row-main { grid-template-columns: 3.4rem minmax(0, 1fr); } :is(.home-page, .team-page) .schedule .who, :is(.home-page, .team-page) .schedule .when, :is(.home-page, .team-page) .schedule .chip-row { grid-column: 2; } }
 
 /* ---------- Motion (only when the visitor has not asked for less) ---------- */
 @media (prefers-reduced-motion: no-preference) {
@@ -844,3 +844,55 @@ html[data-theme="dark"] .home-page .schedule li { border-left-color: var(--line)
 
 /* Played games are hidden by assets/upcoming.js (attribute, so the team filter cannot un-hide them). */
 [data-auto-hidden] { display: none !important; }
+
+/* ---------- Game detail + team pages (Dec 9, 2026): same poster language as the home page ---------- */
+.detail-page { --max: 54rem; }
+.team-page { --max: 64rem; }
+.detail-page main, .team-page main { padding: 1rem 0 3rem; }
+.detail-page .crumbs, .team-page .crumbs { margin: 0 0 0.8rem; font-size: 0.92rem; }
+.tinted, .hero.hero-xl, .detail-page .promo-card { --promo-pad: 1rem; }
+.detail-page .promo-card {
+  --t1: color-mix(in srgb, var(--team-primary) 62%, #0b1422);
+  --t2: color-mix(in srgb, var(--team-primary) 30%, #0b1422);
+  background-color: #14223a;
+  background-image: radial-gradient(130% 100% at 100% 0%, color-mix(in srgb, var(--team-accent) 20%, transparent), transparent 62%), linear-gradient(145deg, var(--t1), var(--t2));
+  color: #fff; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: var(--promo-pad) 0; gap: 0.3rem;
+}
+.detail-page .promo-card.has-img { padding-top: 0; }
+.detail-page .promo-card .promo-img { border: 0; border-radius: 0; max-width: 100%; margin-bottom: 0.4rem; }
+.detail-page .promo-card > span { padding: 0 var(--promo-pad); }
+.detail-page .promo-card .promo-kind { color: #f0a04a; font-weight: 700; }
+.detail-page .promo-card .promo-detail { color: rgba(255, 255, 255, 0.9); }
+.detail-page .promo-card .fine, .detail-page .promo-card a { color: rgba(255, 255, 255, 0.86); }
+.detail-page .promo-card a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+/* Hero: smaller mark and tighter title so a 54rem column never collides */
+.detail-hero .hero-promo { margin-top: 1rem; }
+@media (min-width: 760px) {
+  .detail-hero .hero-mark { width: 11rem; right: 2.5rem; }
+  .detail-hero .hero-body { max-width: min(34rem, calc(100% - 12rem)); }
+  .detail-hero .t-home, .detail-hero .t-opp { font-size: clamp(2.4rem, 5.2vw, 3.7rem); }
+}
+.team-hero .t-home { font-size: clamp(2.2rem, 9vw, 3.6rem); }
+.team-hero .t-vs { font-size: 1rem; }
+.trust.jump { margin-top: 1rem; flex-direction: row; align-items: center; flex-wrap: wrap; gap: 0.6rem 0.9rem; }
+.trust.jump li { padding: 0; }
+.trust.jump a { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.4rem 0.85rem 0.4rem 0.65rem; color: var(--ink); text-decoration: none; border-radius: 999px; min-height: 40px; }
+.trust.jump a:hover { background: var(--inset); }
+.trust.jump a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.detail-page :is(#tickets, #promo, #odds, #watch, #parking, #transit, #bag, #bags, #gates) { scroll-margin-top: 4.5rem; }
+
+/* Detail sections as cards with the home page's heading style (price panel keeps its approved look) */
+.detail-page .section:not(.price-panel) { border-radius: 18px; padding: 1.15rem 1.3rem 1.3rem; margin: 1rem 0; box-shadow: 0 4px 14px rgba(11, 20, 34, 0.07); }
+html[data-theme="dark"] .detail-page .section:not(.price-panel) { box-shadow: none; }
+.detail-page .section:not(.price-panel) > h2 { font-size: clamp(1.3rem, 3.6vw, 1.65rem); font-weight: 800; letter-spacing: -0.02em; margin: 0 0 0.75rem; }
+.detail-page .section:not(.price-panel) > h2::after { content: ""; display: block; width: 2.2rem; height: 3px; border-radius: 2px; background: #f0a04a; margin-top: 0.35rem; }
+.detail-page .home-sec { margin-top: 1.8rem; }
+@media (min-width: 900px) {
+  .detail-page .strip { overflow: visible; margin: 0; padding: 0; }
+  .detail-page .strip-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: auto; }
+  .detail-page .strip-list > li { width: auto; }
+}
+.team-page .schedule { margin-top: 0.6rem; }
+.team-page .sec-head { margin-top: 1.8rem; }
